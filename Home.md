@@ -1,6 +1,11 @@
-*Time to say goodbye to old-fashioned AutoGRO!*
+*Time to say goodbye to the old-fashioned AutoGRO!*
 
-**Dreamy GRO** is a custom utility designed to help mappers automatically pack their Serious Sam levels into GRO archives with all the needed resources that the levels may use.
+**Dreamy GRO** is a custom utility designed to help mappers and modders pack their Serious Sam content into GRO packages without any hassle or extra bloat.
+
+# Features
+- One-click packaging of any world file with the automatic detection of the game directory.
+- Ability to scan any file for the resources that they reference, including but not limited to: world files (`.wld`), game libraries (`.dll`), effect textures (`.tex`), message files (`.txt`).
+- Mod support! For packaging files from mods using their standard resources.
 
 # Supported games
 - Serious Sam Classic: The First Encounter
@@ -10,7 +15,7 @@
 
 # FAQ
 
-### What is a GRO archive?
+### What is a GRO archive/package?
 GRO archive or `.gro` file (stands for "group file") is a special package that contains resources that are loaded into memory each time a Serious Sam game starts. When you start a specific level, it loads all the needed resources from the associated GRO archive instead of searching for them on a physical disk. It is structurally identical to a ZIP archive (with a renamed extension for the game to distinguish the files).
 
 Some older workshop submissions for Serious Sam Classics: Revolution (located in the workshop folder within Steam) are packed in GRO archives with a `.bin` extension (stands for "binary file") and have a `_legacy` suffix after their filename. Basically, if you wanted to match GRO archives, you would use `*.gro` and old Revolution workshop submissions would be `*_legacy.bin`.
@@ -21,8 +26,13 @@ Someday, hopefully.
 ### Why is there a Linux version?
 Why not? Even though you can't use Serious Editor or barely play classics on Linux, you might still want to work on it. Plus it's my very first application for Linux, so you're welcome.
 
+### I'm packing files from a mod but not everything is included!
+If you've replaced some standard resources in your mod (for example, weapon models or a menu background texture), these resources are going to be skipped in the scanning process due to being detected in standard GRO packages. There are two ways to solve this:
+1. Don't include standard GRO packages from the game to the script (by removing the `-f gro` flag or `-d` arguments with them).
+2. Manually add them to the GRO package or leave them where they are without packing them.
+
 ### The program closes without creating any GRO file! What is happening?
-Some error must have occurred. Make sure that you're packing WLD files strictly from the "Levels" directory of any Serious Sam installation folder, otherwise double-clicking on them will not work! And if something else goes wrong, the application will display an error. To see it, just add a `-p` command line argument to the execution or add a `pause` command at the end of a batch script to prevent the application from closing immediately.
+Some error must have occurred. Make sure that you're packing WLD files from within valid game folders that contain familiar GRO archives such as `1_00c.gro`, `SE1_00.gro` or `All_01.gro`, otherwise double-clicking on them will not work! And if something else goes wrong, the application will display an error. To see it, just add a `-p` command line argument to the execution or add a `pause` command at the end of a batch script to prevent the application from closing immediately.
 
 # How to use
 This utility uses command line interface to function, so because of it there are two ways you can utilize it.
@@ -35,11 +45,11 @@ Upon opening the WLD file, you will be prompted to display the world dependencie
 The program will ask you to enter the resulting GRO filename and then ask if music and world files should be compressed. The resulting GRO file will be placed in the game's root directory.
 
 ## Writing a batch script
-If you'd like further customization, you can just run Dreamy GRO by itself and it will display useful help text describing each and every command line argument you may use in a batch script. Using these arguments you can pack any levels from anywhere however you like.
+If you'd like further customization, you can just run Dreamy GRO with a `--help` command to display useful information about all possible command line arguments and how to use them. Using these arguments you can pack any levels from anywhere however you like.
 
 ### Example
-This script will set root path to the Steam's **Serious Sam Revolution** installation and pack two world files from the "Levels/MapPack" directory into a GRO file on the user's desktop without packing resources from "TexturePack.gro" and default SSR GRO files ("All_01.gro" and "All_02.gro"):
+This script will set root path to the Steam's **Serious Sam Revolution** installation and pack two world files from the "Levels/MapPack" directory into a GRO file in the game's directory without packing resources from "TexturePack.gro" and default SSR GRO files ("All_01.gro" and "All_02.gro"):
 ```powershell
 cd C:/DreamyGRO
-DreamyGRO.exe -r "C:/Program Files (x86)/Steam/steamapps/common/Serious Sam Revolution" -w "Levels/MapPack/Level_01.wld" -w "Levels/MapPack/Level_02.wld" -o "%USERPROFILE%/Desktop/MyMapPack.gro" -d TexturePack.gro -f ssr -f gro
+DreamyGRO.exe -r "C:/Program Files (x86)/Steam/steamapps/common/Serious Sam Revolution" -i "Levels/MapPack/Level_01.wld" -i "Levels/MapPack/Level_02.wld" -o MyMapPack.gro -d TexturePack.gro -f ssr -f gro
 ```
