@@ -53,3 +53,20 @@ This script will set root path to the Steam's **Serious Sam Revolution** install
 cd C:/DreamyGRO
 DreamyGRO.exe -r "C:/Program Files (x86)/Steam/steamapps/common/Serious Sam Revolution" -i "Levels/MapPack/Level_01.wld" -i "Levels/MapPack/Level_02.wld" -o MyMapPack.gro -d TexturePack.gro -f ssr -f gro
 ```
+
+# Screenshots
+
+### Command line help
+<img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4NS5wbmc=/original/iNodXY.png">
+
+### Mod detection
+<img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4Ny5wbmc=/original/p0AA2W.png">
+
+### Single-click packing
+<img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4OC5wbmc=/original/5UjFPt.png">
+
+### Long dependency listing
+<img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4Ni5wbmc=/original/QXqhaI.png">
+
+### DLL file support
+<img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDg5Ni5wbmc=/original/TbC%2F8W.png">
