@@ -62,7 +62,7 @@ DreamyGRO.exe -r "C:/Program Files (x86)/Steam/steamapps/common/Serious Sam Revo
 ### Mod detection
 <img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4Ny5wbmc=/original/p0AA2W.png">
 
-### Single-click packing
+### One-click packing
 <img src="https://img.itch.zone/aW1hZ2UvMTc3NTQzOS8xNzE0NDY4OC5wbmc=/original/5UjFPt.png">
 
 ### Long dependency listing
