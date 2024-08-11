@@ -20,7 +20,7 @@
 
 Some older workshop submissions for Serious Sam Classics: Revolution (located in the workshop folder within Steam) are packed in GRO archives with a `.bin` extension (stands for "binary file") and have a `_legacy` suffix after their filename. Basically, if you wanted to match GRO archives, you would use `*.gro` and old Revolution workshop submissions would be `*_legacy.bin`.
 
-### Is there going to be a version with custom user interface?
+### Q: Is there going to be a version with custom user interface?
 **A:** Someday, hopefully.
 
 ### Q: Why is there a Linux version?
