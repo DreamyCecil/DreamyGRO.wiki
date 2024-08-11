@@ -15,24 +15,24 @@
 
 # FAQ
 
-### What is a GRO archive/package?
-GRO archive or `.gro` file (stands for "group file") is a special package that contains resources that are loaded into memory each time a Serious Sam game starts. When you start a specific level, it loads all the needed resources from the associated GRO archive instead of searching for them on a physical disk. It is structurally identical to a ZIP archive (with a renamed extension for the game to distinguish the files).
+### Q: What is a GRO archive/package?
+**A:** GRO archive or `.gro` file (stands for "group file") is a special package that contains resources that are loaded into memory each time a Serious Sam game starts. When you start a specific level, it loads all the needed resources from the associated GRO archive instead of searching for them on a physical disk. It is structurally identical to a ZIP archive (with a renamed extension for the game to distinguish the files).
 
 Some older workshop submissions for Serious Sam Classics: Revolution (located in the workshop folder within Steam) are packed in GRO archives with a `.bin` extension (stands for "binary file") and have a `_legacy` suffix after their filename. Basically, if you wanted to match GRO archives, you would use `*.gro` and old Revolution workshop submissions would be `*_legacy.bin`.
 
 ### Is there going to be a version with custom user interface?
-Someday, hopefully.
+**A:** Someday, hopefully.
 
-### Why is there a Linux version?
-Why not? Even though you can't use Serious Editor or barely play classics on Linux, you might still want to work on it. Plus it's my very first application for Linux, so you're welcome.
+### Q: Why is there a Linux version?
+**A:** Why not? Even though you can't use Serious Editor or barely play classics on Linux, you might still want to work on it. Plus it's my very first application for Linux, so you're welcome.
 
-### I'm packing files from a mod but not everything is included!
-If you've replaced some standard resources in your mod (for example, weapon models or a menu background texture), these resources are going to be skipped in the scanning process due to being detected in standard GRO packages. There are two ways to solve this:
+### Q: I'm packing files from a mod but not everything is included!
+**A:** If you've replaced some standard resources in your mod (for example, weapon models or a menu background texture), these resources are going to be skipped in the scanning process due to being detected in standard GRO packages. There are two ways to solve this:
 1. Don't include standard GRO packages from the game to the script (by removing the `-f gro` flag or `-d` arguments with them).
 2. Manually add them to the GRO package or leave them where they are without packing them.
 
-### The program closes without creating any GRO file! What is happening?
-Some error must have occurred. Make sure that you're packing WLD files from within valid game folders that contain familiar GRO archives such as `1_00c.gro`, `SE1_00.gro` or `All_01.gro`, otherwise double-clicking on them will not work! And if something else goes wrong, the application will display an error. To see it, just add a `-p` command line argument to the execution or add a `pause` command at the end of a batch script to prevent the application from closing immediately.
+### Q: The program closes without creating any GRO file! What is happening?
+**A:** Some error must have occurred. Make sure that you're packing WLD files from within valid game folders that contain familiar GRO archives such as `1_00c.gro`, `SE1_00.gro` or `All_01.gro`, otherwise double-clicking on them will not work! And if something else goes wrong, the application will display an error. To see it, just add a `-p` command line argument to the execution or add a `pause` command at the end of a batch script to prevent the application from closing immediately.
 
 # How to use
 This utility uses command line interface to function, so because of it there are two ways you can utilize it.
